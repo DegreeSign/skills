@@ -1,5 +1,9 @@
 # ChangeLog
 
+## 2.2.5
+
+- Add declaration and block formatting rules.
+
 ## 2.2.4
 
 - Load the showcase script with `defer` so the page runs from `file://`.

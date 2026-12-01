@@ -42,9 +42,15 @@
 
 - Place every export at the end of the file.
 - Exports inside an export object each go on their own line.
-- Chain `const` declarations into a single statement separated by commas, even when blank lines or comments separate them.
+- Keep each kind of declaration in one chained statement: the keyword on its own line, each definition indented below it, separated by commas, with the last one terminated by a semicolon.
+- Declare every module-level binding before the first executable statement: one `let` chain first, then one `const` chain.
 - Keep comments to three or four words. Add one only when the code is not clear on its own. Never remove an existing comment.
 - Never invent abbreviations. Drop letters from a word only when the short form is universally known (for example `msg`, `max`, `min`); otherwise spell the word out.
+
+## Blocks and files
+
+- End every block statement with a semicolon, including `for`, `if`/`else`, `try` and `switch`.
+- Never end a file with a newline.
 
 ## Constants and config
 

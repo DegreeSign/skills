@@ -6,7 +6,7 @@ MIT-licensed Agent Skill that gives AI coding agents one entry point and seven r
 [![npm downloads](https://img.shields.io/npm/dm/@degreesign/skills.svg)](https://www.npmjs.com/package/@degreesign/skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-6E56CF.svg)
-[![Version](https://img.shields.io/badge/version-2.2.4-blue.svg)](ChangeLog.md)
+[![Version](https://img.shields.io/badge/version-2.2.5-blue.svg)](ChangeLog.md)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.6-339933.svg)](https://nodejs.org)
 [![Skills](https://img.shields.io/badge/skills-7-2ea44f.svg)](#skills)
 
@@ -232,7 +232,7 @@ Apply the house coding conventions when editing a repository: TypeScript, CSS, D
 | Export | Type | Description |
 | ------ | ---- | ----------- |
 | `SKILL.md` | Instructions | Entry point: when to use, core principles and the topic index. |
-| `typescript.md` | Reference | Types, functions, optimisation, strings, exports, constants and imports. |
+| `typescript.md` | Reference | Types, functions, optimisation, strings, declarations, blocks, constants and imports. |
 | `css.md` | Reference | Selectors, naming, placement and values. |
 | `dom.md` | Reference | Element access through `@degreesign/ui`, null safety and events. |
 | `i18n.md` | Reference | Translation source file, key naming, placeholders and hardcoded strings. |
@@ -243,7 +243,7 @@ Capabilities:
 
 | Capability | What it does |
 | ---------- | ------------ |
-| TypeScript | Keeps types, functions, strings and exports in the shared style, and removes pass-through helpers and duplicated logic. |
+| TypeScript | Keeps types, functions, strings, declarations, blocks and exports in the shared style, and removes pass-through helpers and duplicated logic. |
 | CSS | Enforces class-only selectors, naming, placement and token values. |
 | DOM access | Routes all element access through the `@degreesign/ui` helpers. |
 | i18n | Keeps copy in the translation source file with consistent keys. |
