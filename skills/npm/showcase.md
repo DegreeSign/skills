@@ -60,10 +60,14 @@ Rules:
   `<link rel="stylesheet" href="./showcase.css">`. Move the whole former
   `<style>` block into the file unchanged, then delete the block.
 - Load the script at the end of `<body>`:
-  `<script defer src="./showcase.js"></script>`. Use
-  `<script type="module" src="./showcase.js"></script>` only when the file uses
-  a static `import`; `defer` keeps the page working from `file://`, where
-  module scripts are blocked.
+  `<script defer src="./showcase.js"></script>`. Never use
+  `<script type="module">`: browsers block module scripts on `file://`, so the
+  page would load but the demo, copy buttons and menu would silently stop
+  working when someone opens the committed page from disk.
+- Keep the behaviour in a classic script. Dynamic `import()` still works there,
+  so a lazy bundle can stay lazy. When a static `import` is unavoidable, bundle
+  that code or load it with a dynamic `import()` instead of switching the whole
+  file to a module.
 - Keep inline only what a crawler must read without executing scripts, such as
   JSON-LD, and the one-line script that adds `js` to the root element. Never
   inline styles, demo state or event handlers.
@@ -302,6 +306,8 @@ Never keep an empty section just because the template has it.
 - Confirm `index.html` has no `<style>` block and no inline application
   script, and that `showcase.css` and `showcase.js` load from beside it with no
   404 in the console.
+- Confirm the page opened from `file://` still runs its script: no blocked
+  module error, and the demo, copy buttons and floating menu all respond.
 - Check every link: demo, architecture in a new tab, install, repository, npm,
   licence and case study.
 - Check the page at desktop and mobile widths, including 360px.

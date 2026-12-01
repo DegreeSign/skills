@@ -1,5 +1,9 @@
 # ChangeLog
 
+## 2.2.4
+
+- Load the showcase script with `defer` so the page runs from `file://`.
+
 ## 2.2.3
 
 - Split showcase markup, styles and script into separate files.

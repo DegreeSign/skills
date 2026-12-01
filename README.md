@@ -6,7 +6,7 @@ MIT-licensed Agent Skill that gives AI coding agents one entry point and seven r
 [![npm downloads](https://img.shields.io/npm/dm/@degreesign/skills.svg)](https://www.npmjs.com/package/@degreesign/skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-6E56CF.svg)
-[![Version](https://img.shields.io/badge/version-2.2.3-blue.svg)](ChangeLog.md)
+[![Version](https://img.shields.io/badge/version-2.2.4-blue.svg)](ChangeLog.md)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.6-339933.svg)](https://nodejs.org)
 [![Skills](https://img.shields.io/badge/skills-7-2ea44f.svg)](#skills)
 
