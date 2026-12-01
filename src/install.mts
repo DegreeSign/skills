@@ -38,10 +38,11 @@ const
 	skillName = `degreesign`,
 	payload = [`SKILL.md`, `check.mjs`, `skills`],
 	markerName = `.degreesign-skills.json`,
-	packageName = (JSON.parse(
+	manifest = JSON.parse(
 		readFileSync(join(root, `package.json`), `utf8`)
-	) as PackageManifest).name,
-	version = readFileSync(join(root, `VERSION`), `utf8`).trim(),
+	) as PackageManifest,
+	packageName = manifest.name,
+	version = manifest.version,
 	namePattern = /^[a-z0-9]+(-[a-z0-9]+)*$/,
 	home = homedir(),
 	agentsRoot = join(home, `.agents`),

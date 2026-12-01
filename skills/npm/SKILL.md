@@ -27,7 +27,7 @@ Release and maintain an npm package: versioning, changelog, committed build outp
 ## Versioning
 
 - Follow semantic versioning.
-- `package.json` `version` is the source of truth.
+- `package.json` `version` is the source of truth, and the only place a release number is written. Never repeat it in the README, the showcase page, the architecture map or any other file; show it with a registry-driven badge or omit it.
 - Bump the version only when explicitly requested; never on your own initiative.
 - When bumping, also bump any versioned CDN links in the README if the package targets the web too (for example jsDelivr or unpkg URLs pinned to a version).
 
@@ -61,7 +61,7 @@ Every package keeps a committed `docs/architecture.html`: one self-contained pag
 - Record real relations only: build, call, event, store, type and inner. Add the primary flow and any enum-driven state machine.
 - Update the map in the same change as the code. A drifted line, line count or edge is a defect.
 - Verify with `node <skill>/scripts/check_architecture.mjs <package-root>` and open the file in a browser before a release.
-- Link the map from the README Architecture section and from the showcase page. Keep it out of the `files` array unless the docs site is served from the tarball.
+- Link the map from the README Architecture section and from the showcase page. When `package.json` references a GitHub repository, the README link must be the GitHub Pages URL for the map (`https://<owner>.github.io/<repo>/architecture.html`), never a repo-relative path such as `docs/architecture.html`. Keep it out of the `files` array unless the docs site is served from the tarball.
 - Never put secrets, tokens, private URLs or machine-specific paths in the file.
 
 ## Showcase page
@@ -80,7 +80,7 @@ Every package keeps a committed `docs/index.html`: a landing page with the packa
 - When approved, use the real product name, logo, URL and actual screenshots. Capture the real flow in a headless browser; never use mockups, fabricated metrics or invented quotes.
 - Keep the page responsive, accessible and calm. Respect `prefers-reduced-motion`; keep a skip link, focus outlines and an accessible demo.
 - Add canonical, Open Graph and Twitter metadata. Add `FAQPage` structured data only when every answer matches a visible FAQ item.
-- Link the showcase from the README Demo section.
+- Link the showcase from the README Demo section. When `package.json` references a GitHub repository, use the GitHub Pages URL (`https://<owner>.github.io/<repo>/`), never a repo-relative path such as `docs/index.html`.
 - Verify at desktop and mobile widths, check every link, the copy button, keyboard navigation and reduced motion, and confirm the demo fails gracefully when its bundle is unavailable.
 - Keep `docs/` out of the npm `files` array unless the docs site is served from the tarball.
 - Never put secrets, tokens, private URLs or machine-specific paths in the file.
@@ -112,3 +112,5 @@ Every package keeps a committed `docs/index.html`: a landing page with the packa
 ## README for SEO and AI discoverability
 
 Use the prompt in `readme-seo.md` to rewrite a package README so it ranks and is easy for AI agents to discover and summarise.
+
+- When `package.json` references a GitHub repository, every README link to a committed docs page must use its GitHub Pages URL, never a repo-relative path.

@@ -33,6 +33,7 @@ export interface Agent {
 
 export interface PackageManifest {
 	name: string;
+	version: string;
 }
 
 export type ReportRow = [string, string];

@@ -485,13 +485,12 @@ f(`registry`, `host`, `npm registry`, `npm registry`, 0, true);
 f(`skillsdir`, `host`, `skills folder`, `agent skills directory`, 0, true);
 f(`cache`, `host`, `cache file`, `XDG cache directory`, 0, true);
 f(`bundle`, `entry`, `install.mjs`, `bin/install.mjs`, 3);
-f(`install`, `entry`, `install.mts`, `src/install.mts`, 413);
-f(`types`, `types`, `types.d.mts`, `src/types.d.mts`, 43);
+f(`install`, `entry`, `install.mts`, `src/install.mts`, 414);
+f(`types`, `types`, `types.d.mts`, `src/types.d.mts`, 44);
 f(`check`, `check`, `check.mjs`, `check.mjs`, 53);
 f(`webpack`, `build`, `webpack.config.ts`, `webpack.config.ts`, 59);
 f(`tsconfig`, `build`, `tsconfig.json`, `tsconfig.json`, 17);
-f(`manifest`, `build`, `package.json`, `package.json`, 120);
-f(`version`, `build`, `VERSION`, `VERSION`, 1);
+f(`manifest`, `build`, `package.json`, `package.json`, 119);
 
 // Host nodes.
 n(`terminal`, `run`, 0, `agent or shell`,
@@ -511,61 +510,61 @@ n(`cache`, `store`, 0, `check.json`,
 n(`bundle`, `main`, 1, `install.mjs`,
     `generated ESM bundle`,
     `Webpack output and the only shipped executable behind the bin.`);
-n(`install`, `dispatch`, 407, `dispatch`,
+n(`install`, `dispatch`, 408, `dispatch`,
     `help · list · install`,
     `Reads the flags, then prints help, lists sub-skills or installs.`);
 n(`install`, `meta`, 41, `packageName · version`,
-    `package.json · VERSION`,
+    `package.json`,
     `Reads the published name and version for the report and the marker.`);
-n(`install`, `fail`, 84, `fail`,
+n(`install`, `fail`, 85, `fail`,
     `(message: string) => never`,
     `Prints a prefixed error and exits non-zero.`);
-n(`install`, `resolveTarget`, 88, `resolveTarget`,
+n(`install`, `resolveTarget`, 89, `resolveTarget`,
     `() => string`,
     `Picks the custom, project or home skills directory.`);
-n(`install`, `readSkills`, 93, `readSkills`,
+n(`install`, `readSkills`, 94, `readSkills`,
     `() => string[]`,
     `Lists the valid sub-skill folders and rejects a bad name.`);
-n(`install`, `descriptionOf`, 106, `descriptionOf`,
+n(`install`, `descriptionOf`, 107, `descriptionOf`,
     `(file: string) => string`,
     `Extracts the frontmatter description for the list.`);
-n(`install`, `listSkills`, 110, `listSkills`,
+n(`install`, `listSkills`, 111, `listSkills`,
     `() => void`,
     `Prints one tab-separated line per sub-skill.`);
-n(`install`, `readMarker`, 115, `readMarker`,
+n(`install`, `readMarker`, 116, `readMarker`,
     `(target: string) => Marker | null`,
     `Reads the marker that proves this installer owns the folder.`);
-n(`install`, `report`, 122, `report`,
+n(`install`, `report`, 123, `report`,
     `({ title, rows }: Report) => void`,
     `Prints an aligned action report.`);
-n(`install`, `isUnderAgents`, 127, `isUnderAgents`,
+n(`install`, `isUnderAgents`, 128, `isUnderAgents`,
     `(target: string) => boolean`,
     `Tests whether the target sits under the home agents folder.`);
-n(`install`, `permissionPattern`, 131, `permissionPattern`,
+n(`install`, `permissionPattern`, 132, `permissionPattern`,
     `(target: string) => string`,
     `Builds the one permission path an agent needs to read.`);
-n(`install`, `noopAgent`, 134, `noopAgent`,
+n(`install`, `noopAgent`, 135, `noopAgent`,
     `() => string`,
     `Reports that an agent already reads the shared skills folder.`);
-n(`install`, `configureOpenCode`, 135, `configureOpenCode`,
+n(`install`, `configureOpenCode`, 136, `configureOpenCode`,
     `({ target, dryRun }: AgentContext) => string`,
     `Merges one external-directory rule into the OpenCode config.`);
-n(`install`, `configureClaude`, 177, `configureClaude`,
+n(`install`, `configureClaude`, 178, `configureClaude`,
     `({ target, dryRun }: AgentContext) => string`,
     `Appends the skills folder to the Claude Code permissions.`);
-n(`install`, `selectAgents`, 209, `selectAgents`,
+n(`install`, `selectAgents`, 210, `selectAgents`,
     `(agents: Agent[]) => Promise<string[]>`,
     `Draws the keyboard checklist that picks which agents to configure.`);
-n(`install`, `askAgents`, 264, `askAgents`,
+n(`install`, `askAgents`, 265, `askAgents`,
     `() => Promise<boolean>`,
     `Falls back to a yes or no question when there is no terminal.`);
-n(`install`, `configureAgents`, 286, `configureAgents`,
+n(`install`, `configureAgents`, 287, `configureAgents`,
     `(target: string) => Promise<void>`,
     `Detects, asks for and applies the settings each agent needs.`);
-n(`install`, `install`, 307, `install`,
+n(`install`, `install`, 308, `install`,
     `(target: string) => Promise<void>`,
     `Checks ownership, copies or links the payload, writes the marker and reports.`);
-n(`install`, `agentRegistry`, 369, `agentRegistry`,
+n(`install`, `agentRegistry`, 370, `agentRegistry`,
     `Agent[]`,
     `The six supported agents with their detect and apply functions.`);
 
@@ -619,9 +618,6 @@ n(`manifest`, `manifest`, 2, `manifest`,
 n(`manifest`, `scripts`, 88, `scripts`,
     `build · prepack`,
     `Rebuilds the bundle before every publish.`);
-n(`version`, `version`, 1, `version`,
-    `semver`,
-    `The published version; the installer copies it into the marker.`);
 
 // Real call, build, store and type relations.
 e(`terminal.run`, `bundle.main`, `call`);
@@ -653,7 +649,6 @@ e(`check.main`, `registry.latest`, `store`);
 e(`check.main`, `skillsdir.dir`, `store`);
 e(`check.main`, `cache.store`, `store`);
 e(`install.meta`, `types.PackageManifest`, `type`);
-e(`install.meta`, `version.version`, `store`);
 e(`bundle.main`, `install.meta`, `store`);
 e(`install.dispatch`, `types.Options`, `type`);
 e(`install.readMarker`, `types.Marker`, `type`);

@@ -55,14 +55,6 @@
                 },
                 {
                     "@type": "Question",
-                    "name": "Can I pin a version?",
-                    "acceptedAnswer": {
-                        "@type": "Answer",
-                        "text": "Yes. Clone the v2.2.1 tag and run node bin/install.mjs, or install a pinned npm version."
-                    }
-                },
-                {
-                    "@type": "Question",
                     "name": "What does it not do?",
                     "acceptedAnswer": {
                         "@type": "Answer",
@@ -2394,7 +2386,7 @@ h2 {
                 </div>
                 <div class="console-body terminal">
                     <p class="term-line"><span class="term-prompt">$</span> npx @degreesign/skills</p>
-                    <p class="term-line term-ok">Installed @degreesign/skills 2.2.1</p>
+                    <p class="term-line term-ok">Installed @degreesign/skills</p>
                     <p class="term-line term-row"><span>Method</span><b>copy</b></p>
                     <p class="term-line term-row"><span>Location</span><b>~/.agents/skills/degreesign</b></p>
                     <p class="term-line term-row"><span>Skills</span><b>coding, icons, llms, npm, server, todo, webapp</b></p>
@@ -2533,7 +2525,7 @@ h2 {
                             <p class="rail-label">Command</p>
                             <pre class="cmd-line"><code id="demo-command">npx @degreesign/skills</code></pre>
                             <p class="rail-label spaced">Dry run</p>
-                            <pre class="term-out" id="demo-output">Dry run: @degreesign/skills 2.2.1
+                            <pre class="term-out" id="demo-output">Dry run: @degreesign/skills
   Action    copy &lt;package root&gt;
   Location  ~/.agents/skills/degreesign
   Skills    coding, icons, llms, npm, server, todo, webapp</pre>
@@ -2996,7 +2988,7 @@ h2 {
                         </div>
                         <div class="arch-band">
                             <span>Build</span>
-                            <small>webpack, tsconfig, manifest, VERSION</small>
+                            <small>webpack, tsconfig, manifest</small>
                         </div>
                     </div>
                     <div class="arch-foot">
@@ -3095,7 +3087,7 @@ h2 {
                     <article class="faq-item reveal">
                         <h3>Can I pin a version?</h3>
                         <p>
-                            Yes. Clone the <code>v2.2.1</code> tag and run
+                            Yes. Clone the release tag and run
                             <code>node bin/install.mjs</code>, or install a pinned
                             npm version.
                         </p>
@@ -3151,7 +3143,6 @@ h2 {
             </div>
         </div>
         <div class="shell footer-base">
-            <span>v2.2.1</span>
             <span>MIT &middot; Node &ge; 20.6</span>
         </div>
     </footer>
@@ -3216,7 +3207,6 @@ h2 {
     </nav>
 
     <script type="module">
-        const VERSION = `2.2.1`;
         const SKILLS = `coding, icons, llms, npm, server, todo, webapp`;
 
         const targetSel = document.getElementById(`demo-target`);
@@ -3257,7 +3247,7 @@ h2 {
                 ? `link <package root>`
                 : `copy <package root>`;
             outputEl.textContent = [
-                `Dry run: @degreesign/skills ${VERSION}`,
+                `Dry run: @degreesign/skills`,
                 `  Action    ${action}`,
                 `  Location  ${location}`,
                 `  Skills    ${SKILLS}`,

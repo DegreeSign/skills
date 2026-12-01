@@ -1,12 +1,12 @@
 # DegreeSign Skills
 
-MIT-licensed [Agent Skill](https://agentskills.io) that gives AI coding agents one entry point and seven reusable sub-skills for Material Symbols icons, npm package releases, showcase pages and architecture maps, house coding conventions, high-performance discoverable web apps, maintainable Node backends, task backlog management and LLM discovery files, with no runtime or lock-in.
+MIT-licensed Agent Skill that gives AI coding agents one entry point and seven reusable sub-skills for Material Symbols icons, npm package releases, showcase pages and architecture maps, house coding conventions, high-performance discoverable web apps, maintainable Node backends, task backlog management and LLM discovery files, with no runtime or lock-in.
 
 [![npm version](https://img.shields.io/npm/v/@degreesign/skills.svg)](https://www.npmjs.com/package/@degreesign/skills)
 [![npm downloads](https://img.shields.io/npm/dm/@degreesign/skills.svg)](https://www.npmjs.com/package/@degreesign/skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-6E56CF.svg)](https://agentskills.io)
-[![Version](https://img.shields.io/badge/version-2.2.1-blue.svg)](ChangeLog.md)
+![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-6E56CF.svg)
+[![Version](https://img.shields.io/badge/version-2.2.2-blue.svg)](ChangeLog.md)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.6-339933.svg)](https://nodejs.org)
 [![Skills](https://img.shields.io/badge/skills-7-2ea44f.svg)](#skills)
 
@@ -36,7 +36,7 @@ MIT-licensed [Agent Skill](https://agentskills.io) that gives AI coding agents o
 
 ## Intro
 
-DegreeSign Skills is a curated collection of [Agent Skills](https://agentskills.io): folder-based instructions and resources that AI coding agents load on demand. You bring the agent (Claude Code, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Codex, and any other skills-compatible client); these skills bring the procedure.
+DegreeSign Skills is a curated collection of Agent Skills: folder-based instructions and resources that AI coding agents load on demand. You bring the agent (Claude Code, Cursor, OpenCode, Gemini CLI, GitHub Copilot, Codex, and any other skills-compatible client); these skills bring the procedure.
 
 Agent Skills use **progressive disclosure**: an agent reads only each skill's name and description until a task matches, then loads the full instructions. Here the root `degreesign` skill is the entry point; it routes a task to one of seven sub-skills, which the agent reads only when needed. That keeps context small while making complex, multi-step work repeatable and auditable.
 
@@ -53,7 +53,7 @@ This repository is the source of truth. The root `SKILL.md` is the entry skill a
 
 ## Demo
 
-Open the [showcase page](docs/index.html) to build an install command and read the measured package facts, or the [architecture map](docs/architecture.html) to inspect every file and function.
+Open the [showcase page](https://degreesign.github.io/skills/) to build an install command and read the measured package facts, or the [architecture map](https://degreesign.github.io/skills/architecture.html) to inspect every file and function.
 
 ## Install
 
@@ -110,13 +110,6 @@ Then run the installed binary, which uses the same targets as the clone:
 
 ```bash
 npx degreesign-skills
-```
-
-### Pin a version
-
-```bash
-git clone --branch v2.2.1 --depth 1 https://github.com/degreesign/skills
-node bin/install.mjs
 ```
 
 ### Staying up to date
@@ -348,7 +341,7 @@ Capabilities:
 ## FAQ
 
 **What is DegreeSign Skills?**
-A collection of [Agent Skills](https://agentskills.io): folder-based instructions that AI coding agents load on demand. The repository ships one entry skill, `degreesign`, that routes a task to seven self-contained sub-skills.
+A collection of Agent Skills: folder-based instructions that AI coding agents load on demand. The repository ships one entry skill, `degreesign`, that routes a task to seven self-contained sub-skills.
 
 **Is it free?**
 Yes. It is open source under the [MIT license](LICENSE). No account, subscription, or telemetry.
@@ -363,10 +356,7 @@ No required dependencies. The `icons` rasterizer opportunistically uses a projec
 Yes. Skills are language-agnostic, and the skill set covers TypeScript-friendly tasks such as npm packaging, `tsconfig.json` targets and `ts-loader` webpack builds. No type definitions are needed or shipped.
 
 **Which frameworks and agents are supported?**
-Any agent that discovers skills from a skills directory such as `.agents/skills/`, `.claude/skills/` or `.opencode/skills/`, project or global. The installer writes to the location you choose and defaults to the global `~/.agents/skills`. The skills are framework-agnostic, so they apply to any web or Node project.
-
-**How do I pin a version?**
-Clone the tag and install from the local path: `git clone --branch v2.2.1 --depth 1 https://github.com/degreesign/skills && node bin/install.mjs`.
+Any agent that discovers skills from a skills directory such as `.agents/skills/`, `.opencode/skills/`, project or global. The installer writes to the location you choose and defaults to the global `~/.agents/skills`. The skills are framework-agnostic, so they apply to any web or Node project.
 
 ## Layout
 
@@ -438,7 +428,7 @@ The root `SKILL.md` is the entry skill; each sub-skill lives in `skills/<name>/`
 
 ## Architecture
 
-[`docs/architecture.html`](docs/architecture.html) maps the package as bands of files and functions with the typed relations between them, the install flow, the update-check flow and the target folder lifecycle. It is one self-contained file: inline CSS and JavaScript, no network request and no build step, so it opens straight from disk.
+[`docs/architecture.html`](https://degreesign.github.io/skills/architecture.html) maps the package as bands of files and functions with the typed relations between them, the install flow, the update-check flow and the target folder lifecycle. It is one self-contained file: inline CSS and JavaScript, no network request and no build step, so it opens straight from disk.
 
 The two public entries are the installer (`bin/install.mjs`, built from `src/install.mts`) and the once-a-day update check (`check.mjs`). Hover a node to brighten its neighbours, click to pin it, press `flow` to number a path, and run the checker after any change:
 
@@ -454,7 +444,7 @@ node skills/npm/scripts/check_architecture.mjs .
 
 ## Versioning
 
-`VERSION` holds the current release. Tag the release (`v2.2.1`) so consumers can pin it by cloning the tag and installing locally. See [ChangeLog.md](ChangeLog.md) for release notes.
+`package.json` holds the current release in `version`, the only place a version number is written. Tag the release as `v` plus that version so consumers can pin it by cloning the tag and installing locally. See [ChangeLog.md](ChangeLog.md) for release notes.
 
 ## Keywords
 
@@ -462,7 +452,7 @@ agent skills, ai coding agent, claude code skills, cursor skills, opencode skill
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep each sub-skill self-contained: a sub-skill must not read files from another sub-skill, and only the root `SKILL.md` references the sub-skills. Bump `VERSION`, update [ChangeLog.md](ChangeLog.md), and refresh the README table when adding a sub-skill. Keep [`docs/architecture.html`](docs/architecture.html) in step with the source. The installer is written in TypeScript; run `yarn build` (webpack bundles and minifies it) to regenerate `bin/install.mjs` after editing `src/install.mts`.
+Issues and pull requests are welcome. Keep each sub-skill self-contained: a sub-skill must not read files from another sub-skill, and only the root `SKILL.md` references the sub-skills. Bump `version` in `package.json`, update [ChangeLog.md](ChangeLog.md), and refresh the README table when adding a sub-skill. Keep [`docs/architecture.html`](https://degreesign.github.io/skills/architecture.html) in step with the source. The installer is written in TypeScript; run `yarn build` (webpack bundles and minifies it) to regenerate `bin/install.mjs` after editing `src/install.mts`.
 
 ## License
 

@@ -48,7 +48,7 @@
 
 ## Version and changelog
 
-- Bump `VERSION` and add a `ChangeLog.md` entry for every release.
+- Bump `version` in `package.json` and add a `ChangeLog.md` entry for every release.
 - Keep `ChangeLog.md` to public changes only, one line per change.
 
 ## Commit messages
