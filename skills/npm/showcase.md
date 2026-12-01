@@ -19,9 +19,11 @@ documentation, and trust the numbers because every one of them is measured.
 ## Hard rules
 
 - Keep the page at `<package>/docs/index.html`, committed with the source.
-- Keep it one HTML file with inline CSS and JavaScript. External runtime assets
-  such as a CDN bundle, screenshots and a logo are allowed; no build step and
-  no framework.
+- Keep its styles in `docs/showcase.css` and its behaviour in
+  `docs/showcase.js`. The HTML holds markup and metadata only; never inline a
+  `<style>` block or application `<script>`. External runtime assets such as a
+  CDN bundle, screenshots and a logo are allowed; no build step and no
+  framework.
 - Link the full architecture map from the page:
   `href="architecture.html"` with `target="_blank" rel="noreferrer"`.
 - Include a tiny demo. It must show the core idea in one screen and use the
@@ -39,7 +41,40 @@ documentation, and trust the numbers because every one of them is measured.
 - Keep the page responsive, accessible and calm. Respect
   `prefers-reduced-motion`.
 - Never put secrets, tokens, private URLs or machine-specific paths in the
-  file.
+  files.
+
+## File structure
+
+Keep three files side by side in `docs/`, so a reader can open the markup, the
+styles and the behaviour without scrolling through a single huge document:
+
+- `index.html`: markup, head metadata, JSON-LD, the tiny `js` class flag and the
+  two references to the sibling files.
+- `showcase.css`: every style rule, token, media query and reduced-motion rule.
+- `showcase.js`: every behaviour, including the demo, the copy buttons, the
+  scroll reveal and the floating menu.
+
+Rules:
+
+- Link the stylesheet in `<head>`:
+  `<link rel="stylesheet" href="./showcase.css">`. Move the whole former
+  `<style>` block into the file unchanged, then delete the block.
+- Load the script at the end of `<body>`:
+  `<script defer src="./showcase.js"></script>`. Use
+  `<script type="module" src="./showcase.js"></script>` only when the file uses
+  a static `import`; `defer` keeps the page working from `file://`, where
+  module scripts are blocked.
+- Keep inline only what a crawler must read without executing scripts, such as
+  JSON-LD, and the one-line script that adds `js` to the root element. Never
+  inline styles, demo state or event handlers.
+- Write plain CSS and JavaScript. Shared values stay in custom properties on
+  `:root` in `showcase.css`; no preprocessor, bundler or framework.
+- Start each file with a short comment naming the page and the package it
+  belongs to.
+- Keep the extracted files in the same order as the markup they serve, so a
+  diff between two packages stays readable.
+- Unlike the architecture map, the showcase is not a single self-contained
+  file: it ships as three committed files in the same folder.
 
 ## Narrative spine
 
@@ -233,22 +268,28 @@ Capture screenshots with a headless browser:
 
 ## Template
 
-Start from `showcase.template.html` beside this guide. It contains the full
-page: hero preview, facts strip, why, demo, capabilities, first run, specs,
+Start from the three template files beside this guide. Together they contain the
+full page: hero preview, facts strip, why, demo, capabilities, first run, specs,
 architecture, install, FAQ, call to action, footer and floating menu.
 
-1. Copy the template to `<package>/docs/index.html`.
+1. Copy `showcase.template.html` to `<package>/docs/index.html`,
+   `showcase.template.css` to `<package>/docs/showcase.css` and
+   `showcase.template.js` to `<package>/docs/showcase.js`.
 2. Replace every `mylib`, `@scope/mylib`, `Product`, `example.com` and `owner`
-   placeholder with the real value.
-3. Replace the neutral CSS tokens, font stacks and shape values with the
-   package's own identity. The grayscale scaffold is not a finished design.
-4. Remove every section the package cannot fill with real content.
+   placeholder with the real value, in all three files.
+3. Replace the neutral CSS tokens, font stacks and shape values in
+   `showcase.css` with the package's own identity. The grayscale scaffold is
+   not a finished design.
+4. Remove every section the package cannot fill with real content, and delete
+   its now-unused rules from `showcase.css` and its dead handlers from
+   `showcase.js`.
 5. Uncomment the case study block only after the user approves a real product,
    and add a matching floating-menu link.
 6. Uncomment the comparison block only with measured numbers for both sides.
-7. Wire the demo in `startRun` to the public API and keep its contract: chunk,
-   progress, done, error and a stop function.
-8. Delete the remaining placeholder comments before committing.
+7. Wire the demo in `startRun` in `showcase.js` to the public API and keep its
+   contract: chunk, progress, done, error and a stop function.
+8. Delete the remaining placeholder comments from all three files before
+   committing.
 
 A minimal page may drop the stats, why, first run, specs, comparison, case
 study and FAQ sections. Keep the hero, demo, architecture, install and footer.
@@ -258,6 +299,9 @@ Never keep an empty section just because the template has it.
 
 - Serve `docs/` and open `index.html`. Also open it from `file://` when it has
   no network assets.
+- Confirm `index.html` has no `<style>` block and no inline application
+  script, and that `showcase.css` and `showcase.js` load from beside it with no
+  404 in the console.
 - Check every link: demo, architecture in a new tab, install, repository, npm,
   licence and case study.
 - Check the page at desktop and mobile widths, including 360px.
@@ -281,8 +325,12 @@ Never keep an empty section just because the template has it.
 ## Files
 
 - `showcase.md`: this guide.
-- `showcase.template.html`: the full page template to copy.
-- `<package>/docs/index.html`: the page.
+- `showcase.template.html`: the markup template to copy.
+- `showcase.template.css`: the stylesheet template to copy as `showcase.css`.
+- `showcase.template.js`: the behaviour template to copy as `showcase.js`.
+- `<package>/docs/index.html`: the page markup.
+- `<package>/docs/showcase.css`: the page styles.
+- `<package>/docs/showcase.js`: the page behaviour.
 - `<package>/docs/architecture.html`: the map linked from the page.
 - `<package>/docs/demo.html`: optional fuller demo.
 - `<package>/docs/<product>-<state>.png`: optional case study screenshots.

@@ -69,9 +69,10 @@ Every package keeps a committed `docs/architecture.html`: one self-contained pag
 Every package keeps a committed `docs/index.html`: a landing page with the package promise, a live proof, real limits, install steps, a link to `docs/architecture.html` and, when approved, a production case study.
 
 - Create the page when the package is created, not after the first release. Keep it at `docs/index.html`.
-- Build it from `showcase.template.html` and the rules, narrative spine, demo contract and checks in `showcase.md`.
+- Build it from `showcase.template.html`, `showcase.template.css` and `showcase.template.js`, following the rules, narrative spine, demo contract and checks in `showcase.md`.
 - Follow one argument: hero promise, working preview, facts strip, why, live demo, capabilities, first run, approved proof, real specs, architecture, install, FAQ and closing action. Drop any section the package cannot fill with real content.
-- Keep it one HTML file with inline CSS and JavaScript. External runtime assets such as a CDN bundle, screenshots and a logo are allowed; no build step and no framework.
+- Split the page into `docs/index.html`, `docs/showcase.css` and `docs/showcase.js`: index holds only markup and metadata, the stylesheet holds every rule, and the script holds every behaviour. External runtime assets such as a CDN bundle, screenshots and a logo are allowed; no build step and no framework.
+- Keep inline only metadata that crawlers must read, such as JSON-LD, and the tiny script that adds the `js` class to the root. Never inline styles or demo logic.
 - Style it from the package's own identity. The template is a neutral grayscale scaffold; replace its tokens, type and shape values, and never reuse another package's colours or exact visual style.
 - Include a tiny demo that shows the core idea in one screen and uses the public API. Lazy-load its bundle, show every state, support stop and reset, and fail readably. If the full flow needs weights, a worker or a microphone, keep it behind the demo button or link to a fuller `docs/demo.html`.
 - Link the full architecture map from the page: `href="architecture.html"` with `target="_blank" rel="noreferrer"`.
@@ -83,7 +84,7 @@ Every package keeps a committed `docs/index.html`: a landing page with the packa
 - Link the showcase from the README Demo section. When `package.json` references a GitHub repository, use the GitHub Pages URL (`https://<owner>.github.io/<repo>/`), never a repo-relative path such as `docs/index.html`.
 - Verify at desktop and mobile widths, check every link, the copy button, keyboard navigation and reduced motion, and confirm the demo fails gracefully when its bundle is unavailable.
 - Keep `docs/` out of the npm `files` array unless the docs site is served from the tarball.
-- Never put secrets, tokens, private URLs or machine-specific paths in the file.
+- Never put secrets, tokens, private URLs or machine-specific paths in the files.
 
 ## Minimal diff
 
@@ -102,7 +103,7 @@ Every package keeps a committed `docs/index.html`: a landing page with the packa
 2. Update the changelog with a matching version header.
 3. Bump versioned CDN links in the README when the package also targets the web.
 4. Confirm `docs/architecture.html` matches the source: run the checker and recheck every changed line.
-5. Confirm `docs/index.html` still matches the public API, links to the demo and `docs/architecture.html`, and that every fact and case study is current.
+5. Confirm `docs/index.html`, `docs/showcase.css` and `docs/showcase.js` still match the public API, load beside each other, link to the demo and `docs/architecture.html`, and that every fact and case study is current.
 6. Build and test.
 7. Inspect the publish contents with `npm pack --dry-run`.
 8. Publish: `npm publish` (add `--access public` for scoped packages).

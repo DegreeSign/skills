@@ -1,5 +1,9 @@
 # ChangeLog
 
+## 2.2.3
+
+- Split showcase markup, styles and script into separate files.
+
 ## 2.2.1
 
 - Expand showcase, fix map, shorten entries.

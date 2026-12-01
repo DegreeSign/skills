@@ -6,7 +6,7 @@ MIT-licensed Agent Skill that gives AI coding agents one entry point and seven r
 [![npm downloads](https://img.shields.io/npm/dm/@degreesign/skills.svg)](https://www.npmjs.com/package/@degreesign/skills)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Agent Skills](https://img.shields.io/badge/Agent%20Skills-compatible-6E56CF.svg)
-[![Version](https://img.shields.io/badge/version-2.2.2-blue.svg)](ChangeLog.md)
+[![Version](https://img.shields.io/badge/version-2.2.3-blue.svg)](ChangeLog.md)
 [![Node](https://img.shields.io/badge/node-%3E%3D20.6-339933.svg)](https://nodejs.org)
 [![Skills](https://img.shields.io/badge/skills-7-2ea44f.svg)](#skills)
 
@@ -205,7 +205,9 @@ Release and maintain an npm package: naming, semantic versioning, changelog, com
 | `scripts/check_architecture.mjs` | Node CLI | Validates file paths, line counts, node and edge ids, the root, flows and self-containment. |
 | `readme-seo.md` | Prompt | A ready-to-use prompt to rewrite a package README for SEO and AI discoverability. |
 | `webpack.md` | Guide | Choosing browser, Node or dual targets, folder layout, `package.json` entry fields, `tsconfig.json`, and webpack configuration. |
-| `showcase.template.html` | Template | A neutral self-contained scaffold: hero preview, facts, live demo, capabilities, specs, architecture, install, FAQ, footer and floating menu. |
+| `showcase.template.html` | Template | Neutral markup scaffold: hero preview, facts, live demo, capabilities, specs, architecture, install, FAQ, footer and floating menu. |
+| `showcase.template.css` | Template | The matching stylesheet, copied beside the page as `showcase.css`. |
+| `showcase.template.js` | Template | The matching behaviour, copied beside the page as `showcase.js`. |
 | `showcase.md` | Guide | The narrative spine, hero and demo contract, honest-copy rules, design system, metadata, template steps and verification checks. |
 
 Capabilities:
@@ -218,8 +220,8 @@ Capabilities:
 | Release | Runs the checklist from version bump through `npm pack --dry-run`, publish and `git tag`. |
 | README SEO | Rewrites documentation for search engines and AI agents. |
 | Architecture map | Requires `docs/architecture.html` in every package and keeps it current with the source. |
-| Showcase page | Requires a committed `docs/index.html` that argues the promise end to end, proves it with a live demo and states real limits. |
-| Page template | Provides a full self-contained landing page with a lazy demo, honest specs, metadata and a floating section menu. |
+| Showcase page | Requires a committed `docs/index.html`, `docs/showcase.css` and `docs/showcase.js` that argue the promise end to end, prove it with a live demo and state real limits. |
+| Page template | Provides a full landing page split into markup, stylesheet and script, with a lazy demo, honest specs, metadata and a floating section menu. |
 | Case study | Asks whether a production project uses the package, then uses its real logo, URL and screenshots. |
 | Map check | Validates counts, lines, relations, flows and offline use. |
 
@@ -403,7 +405,9 @@ The root `SKILL.md` is the entry skill; each sub-skill lives in `skills/<name>/`
     │   ├── architecture.template.html
     │   ├── readme-seo.md
     │   ├── showcase.md
+    │   ├── showcase.template.css
     │   ├── showcase.template.html
+    │   ├── showcase.template.js
     │   ├── webpack.md
     │   └── scripts/
     │       └── check_architecture.mjs
